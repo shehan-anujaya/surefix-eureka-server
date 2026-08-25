@@ -1,0 +1,29 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    # On GCP each node is addressed by its per-zone DNS name (eureka-<zone>.surefix.internal),
+    # which lets Eureka recognise and skip its own URL in the peer list.
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: false
+  client:
+    # On GCP the registry runs as 2+ peers behind an internal load balancer (EUREKA_PEER=true),
+    # so each node also registers with / replicates to its peers through EUREKA_URL.
+    register-with-eureka: ${EUREKA_PEER:false}
+    fetch-registry: ${EUREKA_PEER:false}
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 15000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
