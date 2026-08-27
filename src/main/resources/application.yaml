@@ -20,6 +20,12 @@ eureka:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   # Self-preservation stays at its default (enabled): the registry keeps serving known instances
   # when renewals drop because of a network problem instead of evicting healthy services.
+  server:
+    # The 85% default assumes a large fleet. With ~13 instances a rolling update alone drops
+    # renewals below the threshold, which locks the registry into self-preservation and stops it
+    # evicting the VMs the update deleted, so they linger as DOWN. 49% leaves room for a full roll.
+    renewal-percent-threshold: 0.49
+    eviction-interval-timer-in-ms: 30000
 
 management:
   endpoints:
