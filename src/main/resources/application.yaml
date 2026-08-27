@@ -18,9 +18,8 @@ eureka:
     fetch-registry: ${EUREKA_PEER:false}
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
-  server:
-    enable-self-preservation: false
-    eviction-interval-timer-in-ms: 15000
+  # Self-preservation stays at its default (enabled): the registry keeps serving known instances
+  # when renewals drop because of a network problem instead of evicting healthy services.
 
 management:
   endpoints:
